@@ -1,0 +1,1040 @@
+
+:root {
+    color-scheme: light;
+    --blue: #34547A;           
+    --accent: #34547A;         
+    --bg: #EEEFF1;
+    --surface: #ffffff;
+    --field: #ffffff;
+    --heading: #000000;
+    --text: #222222;
+    --muted: #666666;
+    --border: #dddddd;
+    --track: #c4c4c4;
+    --input-text: #5F5D5D;
+    --placeholder: #757575;
+    --font-main: 'Roboto', Arial, sans-serif;
+    --font-logo: 'Revalia', Georgia, serif;
+}
+
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --accent: #8DB4E2;
+    --bg: #121821;
+    --surface: #1B2431;
+    --field: #263142;
+    --heading: #F4F6F9;
+    --text: #D3D9E1;
+    --muted: #A6B0BE;
+    --border: #2F3A4B;
+    --track: #3A475A;
+    --input-text: #E3E7ED;
+    --placeholder: #8F9AAA;
+}
+
+:root[data-theme="dark"] img {
+    filter: brightness(0.9);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;  
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+img, video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+}
+
+button, input, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+}
+
+h1, h2, h3 {
+    font-weight: 500;
+}
+
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+footer :focus-visible {
+    outline-color: #fff;
+}
+
+.wrapper {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+
+.section_title,
+.about_title,
+.skills_title,
+.process_title,
+.send_title,
+.modal_title {
+    font-size: 32px;
+    line-height: 37px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--heading);
+}
+
+.intro_text,
+.about_text,
+.process_text,
+.send_text {
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--muted);
+}
+
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    padding: 20px 0;
+}
+
+.header_wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header_logo {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-logo);
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.header_logo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -17px;
+    width: 12px;
+    height: 12px;
+    border-radius: 5px;
+    background-color: var(--accent);
+    animation: updown 1.5s infinite;
+    transition: 500ms;
+}
+
+.header_logo:hover::before {
+    animation: none;
+    transform: none;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+@keyframes updown {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(50px); }
+    100% { transform: translateY(0); }
+}
+
+.header_menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 42px;
+}
+
+.menu_item {
+    text-decoration: none;
+    color: inherit;
+    transition: color 200ms;
+}
+
+.menu_item:hover {
+    color: var(--accent);
+}
+
+/* Переключатель темы */
+.header_right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px 28px;
+}
+
+.theme_toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--accent);
+    transition: background 200ms, color 200ms;
+}
+
+.theme_toggle:hover {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.theme_toggle svg {
+    display: block;
+}
+
+.theme_toggle .icon_sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme_toggle .icon_sun {
+    display: block;
+}
+
+:root[data-theme="dark"] .theme_toggle .icon_moon {
+    display: none;
+}
+
+/* ==========================================================
+   Intro
+   ========================================================== */
+.intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px 130px;
+    padding: 110px 25px 146px;
+}
+
+.intro_left {
+    width: 357px;
+    max-width: 100%;
+    padding-top: 50px;
+}
+
+.intro_right {
+    max-width: 541px;
+}
+
+.intro_title {
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 1.65;
+    color: var(--heading);
+    margin-bottom: 60px;
+}
+
+.intro_button {
+    width: 225px;
+    height: 65px;
+    margin-top: 60px;
+    border: 0;
+    background: var(--blue);
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: 0.1em;
+    text-align: center;
+    color: #fff;
+    transition: 500ms;
+}
+
+.intro_button:hover {
+    border-radius: 50px;
+}
+
+/* ==========================================================
+   Обо мне
+   ========================================================== */
+.about {
+    background: var(--surface);
+}
+
+.about_wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.about_block {
+    max-width: 540px;
+    text-align: center;
+    padding: clamp(60px, 10vw, 119px) 0 clamp(60px, 8vw, 100px);
+}
+
+.about_title {
+    margin-bottom: 50px;
+}
+
+.about_text {
+    text-align: center;
+}
+
+/* ==========================================================
+   Работы
+   ========================================================== */
+.projects {
+    background: var(--blue);
+}
+
+.projects_block {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    padding: clamp(50px, 8vw, 100px) 0;
+}
+
+.project_img {
+    width: 141px;
+    height: 50px;
+}
+
+/* ==========================================================
+   Навыки
+   ========================================================== */
+.skills {
+    background: var(--surface);
+}
+
+.skills_wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 40px 80px;
+    padding: 100px 0;
+}
+
+.skills_left {
+    width: 445px;
+    max-width: 100%;
+}
+
+.skills_title {
+    text-align: left;
+    margin-bottom: 50px;
+}
+
+.skill {
+    position: relative;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--muted);
+}
+
+/* Одна общая шкала вместо трёх копий: заполнение берётся из --level */
+.skill::before,
+.skill::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+}
+
+.skill::before {
+    width: 100%;
+    background-color: var(--track);
+}
+
+.skill::after {
+    width: var(--level, 0);
+    background-color: var(--accent);
+}
+
+.skills_right {
+    width: 555px;
+    max-width: 100%;
+}
+
+.skills_img {
+    width: 100%;
+    height: auto;
+}
+
+/* ==========================================================
+   Процесс
+   ========================================================== */
+.process_wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.process_block {
+    max-width: 540px;
+    text-align: center;
+}
+
+.process_title {
+    margin-top: 100px;
+    margin-bottom: 50px;
+}
+
+.process_text {
+    text-align: center;
+    margin-bottom: 57px;
+}
+
+.process_video {
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 100px;
+}
+
+/* ==========================================================
+   Галерея
+   ========================================================== */
+.gallery {
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery_str {
+    display: flex;
+    width: 100%;
+}
+
+.lightzoom {
+    display: block;
+    width: 25%;
+}
+
+.gallery_img {
+    width: 100%;
+}
+
+/* ==========================================================
+   Форма
+   ========================================================== */
+.send {
+    padding-bottom: 54px;
+}
+
+.send_wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.send_title {
+    margin-top: 100px;
+    margin-bottom: 50px;
+}
+
+.send_text {
+    max-width: 540px;
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.send_form {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.send_row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 30px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.formstyle {
+    font-size: 14px;
+    line-height: 23px;
+    color: var(--input-text);
+    background-color: var(--field);
+    border: 0;
+    padding: 17px 20px;
+}
+
+.formstyle::placeholder {
+    color: var(--placeholder);
+}
+
+.form1,
+.form2 {
+    width: 255px;
+    max-width: 100%;
+    height: 50px;
+}
+
+.form3 {
+    width: 100%;
+    height: 175px;
+    resize: none;
+    margin-bottom: 50px;
+}
+
+.send_button,
+.modal_button {
+    width: 190px;
+    height: 55px;
+    border: 0;
+    background: var(--blue);
+    font-size: 14px;
+    line-height: 23px;
+    letter-spacing: 0.15em;
+    text-align: center;
+    color: #fff;
+    padding: 0 19px;
+}
+
+.send_button:hover,
+.modal_button:hover {
+    background: #2b4565;
+}
+
+.form_status {
+    min-height: 26px;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 26px;
+    text-align: center;
+    color: var(--accent);
+}
+
+/* ==========================================================
+   Модальное окно (показ/скрытие — через класс .is-open, без таймеров в JS)
+   ========================================================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 300ms, visibility 0s linear 300ms;
+}
+
+.modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 300ms, visibility 0s;
+}
+
+.modal_content {
+    position: relative;
+    width: 70%;
+    margin: 7vh auto;
+    padding: 20px 20px 10px;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    font-family: var(--font-logo);
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.modal_title {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+/* ==========================================================
+   Подвал
+   ========================================================== */
+footer {
+    background-color: var(--accent);
+}
+
+.footer_wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 20px;
+}
+
+.footer_title {
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: 21px;
+    line-height: 25px;
+    color: #fff;
+}
+
+.footer_text {
+    margin-bottom: 50px;
+    font-size: 13px;
+    line-height: 21px;
+    color: #fff;
+}
+
+.right_footer {
+    display: flex;
+    gap: 22px;
+    margin: 20px 0;
+}
+
+.footer_img {
+    width: 44px;
+    height: 40px;
+}
+
+/* ==========================================================
+   Кейсы, технологии, этапы, цены, отзывы, FAQ
+   ========================================================== */
+.cases,
+.pricing,
+.reviews,
+.faq {
+    padding: clamp(60px, 8vw, 100px) 0;
+}
+
+.pricing,
+.faq {
+    background: var(--surface);
+}
+
+.cases {
+    background: var(--bg);
+}
+
+.section_title {
+    margin-bottom: 50px;
+}
+
+/* Кейсы */
+.cases_grid,
+.pricing_grid,
+.reviews_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.case {
+    padding: 30px;
+    background: var(--surface);
+    border-top: 4px solid var(--accent);
+}
+
+.case_title {
+    margin-bottom: 20px;
+    font-size: 21px;
+    line-height: 28px;
+    color: var(--heading);
+}
+
+.case_info dt {
+    margin-bottom: 4px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.case_info dd {
+    margin-bottom: 16px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--muted);
+}
+
+.case_tags {
+    font-size: 14px;
+    color: var(--accent);
+}
+
+/* Технологии */
+.tech {
+    padding: 50px 0 0;
+}
+
+.tech_list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.tech_list li {
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: var(--surface);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+}
+
+/* Этапы работы */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px 20px;
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 60px;
+    counter-reset: step;
+}
+
+.step {
+    counter-increment: step;
+    text-align: center;
+}
+
+.step::before {
+    content: counter(step);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--blue);
+    font-family: var(--font-logo);
+    font-size: 18px;
+    color: #fff;
+}
+
+.step_title {
+    margin-bottom: 8px;
+    font-size: 18px;
+    line-height: 24px;
+    color: var(--heading);
+}
+
+.step_text {
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--muted);
+}
+
+/* Цены */
+.price_card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 35px 30px 30px;
+    background: var(--bg);
+}
+
+.price_card--featured {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.price_badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 4px 12px;
+    background: var(--blue);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: #fff;
+}
+
+.price_name {
+    margin-bottom: 16px;
+    font-size: 21px;
+    line-height: 28px;
+    color: var(--heading);
+}
+
+.price_value {
+    font-size: 32px;
+    line-height: 37px;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+.price_term {
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.price_list {
+    margin-bottom: 30px;
+}
+
+.price_list li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text);
+}
+
+.price_list li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+.price_button {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 16px 30px;
+    background: var(--blue);
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    color: #fff;
+    transition: background 200ms;
+}
+
+.price_button:hover {
+    background: #2b4565;
+}
+
+/* Отзывы */
+.review {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px;
+    background: var(--surface);
+}
+
+.review_text p {
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--muted);
+}
+
+.review_author {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 14px;
+    align-items: center;
+}
+
+.review_avatar {
+    grid-row: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--blue);
+    font-weight: 500;
+    color: #fff;
+}
+
+.review_name {
+    font-weight: 500;
+    color: var(--heading);
+}
+
+.review_role {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* FAQ */
+.faq_list {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.faq_item {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq_item summary {
+    position: relative;
+    padding: 20px 40px 20px 0;
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 500;
+    color: var(--heading);
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq_item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq_item summary::after {
+    content: "+";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    color: var(--accent);
+}
+
+.faq_item[open] summary::after {
+    content: "\2212";
+}
+
+.faq_item p {
+    padding-bottom: 20px;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--muted);
+}
+
+/* ==========================================================
+   Адаптивность
+   ========================================================== */
+@media (max-width: 900px) {
+    .modal_content {
+        width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 130px;
+    }
+
+    header {
+        padding: 14px 0;
+    }
+
+    .header_wrapper {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .header_logo {
+        font-size: 36px;
+    }
+
+    .header_right {
+        justify-content: center;
+    }
+
+    .header_menu {
+        justify-content: center;
+        gap: 8px 20px;
+        font-size: 14px;
+    }
+
+    .intro {
+        padding-top: 70px;
+        padding-bottom: 80px;
+        text-align: center;
+    }
+
+    .intro_left {
+        padding-top: 0;
+    }
+
+    .skills_wrapper {
+        padding: 60px 0;
+    }
+
+    .process_title {
+        margin-top: 60px;
+    }
+
+    .process_video {
+        margin-bottom: 60px;
+    }
+
+    .send_title {
+        margin-top: 60px;
+    }
+
+    .gallery_str {
+        flex-wrap: wrap;
+    }
+
+    .lightzoom {
+        width: 50%;
+    }
+}
+
+@media (max-width: 480px) {
+    .intro_button {
+        width: 100%;
+    }
+
+    .footer_wrapper {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+    }
+}

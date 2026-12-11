@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Сайт-визитка: дизайн и верстка сайтов">
+    <title>Сайт-визитка</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Revalia&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Выбираем тему до отрисовки страницы, чтобы не было «вспышки» светлого фона -->
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'dark' && theme !== 'light') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lightzoom/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrapper">
+            <div class="header_wrapper">
+                <a href="#intro" class="header_logo" id="headerLogo" aria-label="WD — на главную">WD</a>
+
+                <div class="header_right">
+                    <nav class="header_menu" aria-label="Основное меню">
+                        <a href="#intro" class="menu_item">ГЛАВНАЯ</a>
+                        <a href="#about" class="menu_item">ОБ АВТОРЕ</a>
+                        <a href="#projects" class="menu_item">РАБОТЫ</a>
+                        <a href="#process" class="menu_item">ПРОЦЕССЫ</a>
+                        <a href="#pricing" class="menu_item">ЦЕНЫ</a>
+                        <a href="#contacts" class="menu_item">КОНТАКТЫ</a>
+                    </nav>
+                    <button type="button" class="theme_toggle" id="themeToggle" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему">
+                        <svg class="icon_moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                        <svg class="icon_sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="intro" id="intro">
+            <div class="intro_left">
+                <img src="intro_logo.svg" alt="Иллюстрация: дизайн и верстка" class="intro_img">
+            </div>
+
+            <div class="intro_right">
+                <h1 id="myTitle" class="intro_title">
+                    Дизайн и верстка
+                </h1>
+                <p class="intro_text">
+                    Lorem Ipsum — это текст-«рыба», часто используемый в печати и веб-дизайне.
+                    Lorem Ipsum является стандартной «рыбой» для текстов на латинице с начала XVI века.
+                </p>
+                <button type="button" id="myButton" class="intro_button" aria-haspopup="dialog">НАПИСАТЬ МНЕ</button>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="wrapper">
+                <div class="about_wrapper">
+                    <div class="about_block">
+                        <h2 class="about_title">Обо мне</h2>
+                        <p class="about_text">
+                            Lorem Ipsum — это текст-«рыба», часто используемый в печати и веб-дизайне.
+                            Lorem Ipsum является стандартной «рыбой» для текстов на латинице с начала XVI века.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="projects" aria-label="Мои работы">
+            <div class="wrapper">
+                <div class="projects_wrapper">
+                    <div class="projects_block">
+                        <img src="projects.svg" alt="Проект 1" class="project_img" loading="lazy">
+                        <img src="projects.svg" alt="Проект 2" class="project_img" loading="lazy">
+                        <img src="projects.svg" alt="Проект 3" class="project_img" loading="lazy">
+                        <img src="projects.svg" alt="Проект 4" class="project_img" loading="lazy">
+                        <img src="projects.svg" alt="Проект 5" class="project_img" loading="lazy">
+                        <img src="projects.svg" alt="Проект 6" class="project_img" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cases" id="cases">
+            <div class="wrapper">
+                <h2 class="section_title">Избранные кейсы</h2>
+         
+                <div class="cases_grid">
+                    <article class="case">
+                        <h3 class="case_title">Лендинг для студии йоги</h3>
+                        <dl class="case_info">
+                            <dt>Задача</dt>
+                            <dd>Привлечь новых учеников и упростить запись на пробное занятие.</dd>
+                            <dt>Что сделано</dt>
+                            <dd>Нарисован дизайн, сверстан адаптивный лендинг, подключена форма записи.</dd>
+                            <dt>Результат</dt>
+                            <dd>Заявок стало в 2 раза больше за первый месяц.</dd>
+                        </dl>
+                        <p class="case_tags">Дизайн · Верстка · Адаптив</p>
+                    </article>
+                    <article class="case">
+                        <h3 class="case_title">Интернет-магазин кофе</h3>
+                        <dl class="case_info">
+                            <dt>Задача</dt>
+                            <dd>Сделать каталог, в котором удобно выбирать зерно и оформлять заказ.</dd>
+                            <dt>Что сделано</dt>
+                            <dd>Разработан UI-кит, карточки товаров, фильтры и корзина.</dd>
+                            <dt>Результат</dt>
+                            <dd>Время оформления заказа сократилось с 5 до 2 минут.</dd>
+                        </dl>
+                        <p class="case_tags">UI/UX · Верстка · JavaScript</p>
+                    </article>
+                    <article class="case">
+                        <h3 class="case_title">Редизайн сайта юристов</h3>
+                        <dl class="case_info">
+                            <dt>Задача</dt>
+                            <dd>Обновить устаревший сайт и сделать его удобным на телефоне.</dd>
+                            <dt>Что сделано</dt>
+                            <dd>Переработана структура, дизайн и контент, ускорена загрузка страниц.</dd>
+                            <dt>Результат</dt>
+                            <dd>Мобильный трафик вырос на 40%, страницы грузятся втрое быстрее.</dd>
+                        </dl>
+                        <p class="case_tags">Редизайн · Оптимизация</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills" id="skills">
+            <div class="wrapper">
+                <div class="skills_wrapper">
+                    <div class="skills_left">
+                        <h2 class="skills_title">Мои навыки</h2>
+                        <!-- Уровень навыка задаётся переменной --level (в процентах) -->
+                        <ul class="skills_list">
+                            <li class="skill" style="--level: 74%">Первый навык</li>
+                            <li class="skill" style="--level: 27%">Второй навык</li>
+                            <li class="skill" style="--level: 47%">Третий навык</li>
+                        </ul>
+                    </div>
+                    <div class="skills_right">
+                        <img src="my_photo.svg" alt="Фотография автора" class="skills_img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech" aria-label="Технологии и инструменты">
+            <div class="wrapper">
+                <ul class="tech_list">
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                    <li>Figma</li>
+                    <li>Git</li>
+                    <li>Адаптивная верстка</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="process" id="process">
+            <div class="wrapper">
+                <div class="process_wrapper">
+                    <div class="process_block">
+                        <h2 class="process_title">Как я работаю</h2>
+                        <p class="process_text">
+                            Lorem Ipsum — это текст-«рыба», часто используемый в печати и веб-дизайне.
+                            Lorem Ipsum является стандартной «рыбой» для текстов на латинице с начала XVI века.
+                        </p>
+                    </div>
+
+                    <ol class="steps">
+                        <li class="step">
+                            <h3 class="step_title">Бриф</h3>
+                            <p class="step_text">Обсуждаем цели, аудиторию и пожелания.</p>
+                        </li>
+                        <li class="step">
+                            <h3 class="step_title">Прототип</h3>
+                            <p class="step_text">Продумываем структуру и расположение блоков.</p>
+                        </li>
+                        <li class="step">
+                            <h3 class="step_title">Дизайн</h3>
+                            <p class="step_text">Рисуем макеты и согласовываем их с вами.</p>
+                        </li>
+                        <li class="step">
+                            <h3 class="step_title">Верстка</h3>
+                            <p class="step_text">Превращаем макеты в адаптивный сайт.</p>
+                        </li>
+                        <li class="step">
+                            <h3 class="step_title">Запуск</h3>
+                            <p class="step_text">Тестируем, публикуем и передаём доступы.</p>
+                        </li>
+                    </ol>
+
+                    <video src="verstka.mp4" class="process_video" controls preload="metadata"></video>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery_section" aria-label="Галерея">
+            <div class="gallery">
+                <div class="gallery_str">
+                    <a href="gallery1.png" class="lightzoom"><img src="gallery1.png" alt="Работа 1" class="gallery_img" loading="lazy"></a>
+                    <a href="gallery2.png" class="lightzoom"><img src="gallery2.png" alt="Работа 2" class="gallery_img" loading="lazy"></a>
+                    <a href="gallery1.png" class="lightzoom"><img src="gallery1.png" alt="Работа 3" class="gallery_img" loading="lazy"></a>
+                    <a href="gallery2.png" class="lightzoom"><img src="gallery2.png" alt="Работа 4" class="gallery_img" loading="lazy"></a>
+                </div>
+                <div class="gallery_str">
+                    <a href="gallery2.png" class="lightzoom"><img src="gallery2.png" alt="Работа 5" class="gallery_img" loading="lazy"></a>
+                    <a href="gallery1.png" class="lightzoom"><img src="gallery1.png" alt="Работа 6" class="gallery_img" loading="lazy"></a>
+                    <a href="gallery2.png" class="lightzoom"><img src="gallery2.png" alt="Работа 7" class="gallery_img" loading="lazy"></a>
+                    <a href="gallery1.png" class="lightzoom"><img src="gallery1.png" alt="Работа 8" class="gallery_img" loading="lazy"></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing" id="pricing">
+            <div class="wrapper">
+                <h2 class="section_title">Услуги и цены</h2>
+                <!-- Цены и сроки — примеры, подставьте свои -->
+                <div class="pricing_grid">
+                    <article class="price_card">
+                        <h3 class="price_name">Лендинг</h3>
+                        <p class="price_value">от 15 000 ₽</p>
+                        <p class="price_term">срок: от 5 дней</p>
+                        <ul class="price_list">
+                            <li>Дизайн одностраничного сайта</li>
+                            <li>Адаптивная верстка</li>
+                            <li>Форма обратной связи</li>
+                        </ul>
+                        <a href="#contacts" class="price_button">ЗАКАЗАТЬ</a>
+                    </article>
+                    <article class="price_card price_card--featured">
+                        <p class="price_badge">Популярный выбор</p>
+                        <h3 class="price_name">Многостраничный сайт</h3>
+                        <p class="price_value">от 40 000 ₽</p>
+                        <p class="price_term">срок: от 3 недель</p>
+                        <ul class="price_list">
+                            <li>Уникальный дизайн всех страниц</li>
+                            <li>Адаптивная верстка</li>
+                            <li>Анимации и интерактив</li>
+                            <li>SEO-оптимизация</li>
+                        </ul>
+                        <a href="#contacts" class="price_button">ЗАКАЗАТЬ</a>
+                    </article>
+                    <article class="price_card">
+                        <h3 class="price_name">Редизайн</h3>
+                        <p class="price_value">от 20 000 ₽</p>
+                        <p class="price_term">срок: от 2 недель</p>
+                        <ul class="price_list">
+                            <li>Аудит текущего сайта</li>
+                            <li>Новый дизайн и верстка</li>
+                            <li>Ускорение загрузки</li>
+                        </ul>
+                        <a href="#contacts" class="price_button">ЗАКАЗАТЬ</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews" id="reviews">
+            <div class="wrapper">
+                <h2 class="section_title">Отзывы клиентов</h2>
+                <!-- Имена и тексты — заглушки: замените на реальные отзывы -->
+                <div class="reviews_grid">
+                    <figure class="review">
+                        <blockquote class="review_text">
+                            <p>Сайт получился именно таким, как я хотела. Всё сдано в срок, а правки вносились в тот же день.</p>
+                        </blockquote>
+                        <figcaption class="review_author">
+                            <span class="review_avatar" aria-hidden="true">АК</span>
+                            <span class="review_name">Анна Кузнецова</span>
+                            <span class="review_role">Владелица студии йоги</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="review">
+                        <blockquote class="review_text">
+                            <p>Приятно работать: всё чётко объясняет и не пропадает. После запуска заявок действительно стало больше.</p>
+                        </blockquote>
+                        <figcaption class="review_author">
+                            <span class="review_avatar" aria-hidden="true">ДС</span>
+                            <span class="review_name">Дмитрий Сидоров</span>
+                            <span class="review_role">Основатель кофейни</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="review">
+                        <blockquote class="review_text">
+                            <p>Сайт быстро грузится и отлично выглядит на телефоне. Рекомендую как внимательного и аккуратного специалиста.</p>
+                        </blockquote>
+                        <figcaption class="review_author">
+                            <span class="review_avatar" aria-hidden="true">ЕП</span>
+                            <span class="review_name">Елена Петрова</span>
+                            <span class="review_role">Юрист</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq" id="faq">
+            <div class="wrapper">
+                <h2 class="section_title">Частые вопросы</h2>
+                <div class="faq_list">
+                    <details class="faq_item">
+                        <summary>Сколько стоит сайт?</summary>
+                        <p>Стоимость зависит от объёма работ: от 15 000 ₽ за лендинг. Точную цену называю после обсуждения задачи.</p>
+                    </details>
+                    <details class="faq_item">
+                        <summary>Как долго делается сайт?</summary>
+                        <p>Лендинг занимает от 5 дней, многостраничный сайт — от 3 недель. Сроки зависят от скорости согласований.</p>
+                    </details>
+                    <details class="faq_item">
+                        <summary>Что нужно от меня для начала работы?</summary>
+                        <p>Рассказать о вашем проекте, прислать тексты и изображения (если они есть) и показать примеры сайтов, которые вам нравятся.</p>
+                    </details>
+                    <details class="faq_item">
+                        <summary>Можно ли вносить правки после сдачи?</summary>
+                        <p>Да, в течение 14 дней после запуска мелкие правки вношу бесплатно.</p>
+                    </details>
+                    <details class="faq_item">
+                        <summary>Будет ли сайт удобен на телефоне?</summary>
+                        <p>Обязательно. Все сайты адаптивные и проверяются на разных размерах экранов.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="send" id="contacts">
+            <div class="wrapper">
+                <div class="send_wrapper">
+                    <h2 class="send_title">Хотите веб-сайт?</h2>
+                    <p class="send_text">
+                        Lorem Ipsum — это текст-«рыба», часто используемый в печати и веб-дизайне.
+                        Lorem Ipsum является стандартной «рыбой» для текстов на латинице с начала XVI века.
+                    </p>
+                    <form class="send_form">
+                        <div class="send_row">
+                            <input type="text" name="name" class="form1 formstyle" placeholder="Ваше имя" aria-label="Ваше имя" autocomplete="name" required>
+                            <input type="email" name="email" class="form2 formstyle" placeholder="Ваш e-mail" aria-label="Ваш e-mail" autocomplete="email" required>
+                        </div>
+                        <textarea name="message" cols="30" rows="10" class="form3 formstyle" placeholder="Сообщение" aria-label="Сообщение" required></textarea>
+                        <button type="submit" class="send_button">ОТПРАВИТЬ</button>
+                        <p class="form_status" role="status"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="footer">
+        <div class="wrapper">
+            <div class="footer_wrapper">
+                <div class="left_footer">
+                    <h2 class="footer_title">Иванов Иван</h2>
+                    <p class="footer_text">&copy; 2020. Все права защищены.</p>
+                </div>
+                <div class="right_footer">
+                    <!-- Замените href на реальные ссылки на ваши профили -->
+                    <a href="https://vk.com/" aria-label="ВКонтакте"><img src="vk-logo.png" alt="" class="footer_img"></a>
+                    <a href="https://vk.com/" aria-label="ВКонтакте"><img src="vk-logo.png" alt="" class="footer_img"></a>
+                    <a href="https://vk.com/" aria-label="ВКонтакте"><img src="vk-logo.png" alt="" class="footer_img"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно (вынесено из секции intro) -->
+    <div id="myModal" class="modal" aria-hidden="true">
+        <div id="myContent" class="modal_content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" id="myClose" class="close" aria-label="Закрыть">&times;</button>
+            <div class="send_wrapper">
+                <h2 class="modal_title" id="modalTitle">Хотите веб-сайт?</h2>
+                <form class="send_form">
+                    <div class="send_row">
+                        <input type="text" name="name" class="form1 formstyle" placeholder="Ваше имя" aria-label="Ваше имя" autocomplete="name" required>
+                        <input type="email" name="email" class="form2 formstyle" placeholder="Ваш e-mail" aria-label="Ваш e-mail" autocomplete="email" required>
+                    </div>
+                    <textarea name="message" cols="30" rows="10" class="form3 formstyle" placeholder="Сообщение" aria-label="Сообщение" required></textarea>
+                    <button type="submit" class="modal_button">ОТПРАВИТЬ</button>
+                    <p class="form_status" role="status"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="jquery-3.5.1.min.js"></script>
+    <script src="lightzoom/lightzoom.js"></script>
+    <script src="myscript.js"></script>
+</body>
+</html>
